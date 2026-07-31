@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Employees</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f5f5f5;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 0 10px gray;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f1f1f1;
+        }
+
+        .edit{
+            background:orange;
+            padding:8px 14px;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .delete{
+            background:red;
+            padding:8px 14px;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .edit:hover{
+            background:#d98c00;
+        }
+
+        .delete:hover{
+            background:#c82333;
+        }
+
+        .add{
+            display:inline-block;
+            margin-bottom:20px;
+            background:green;
+            padding:12px 20px;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .add:hover{
+            background:#218838;
+        }
+
+        .home{
+            display:inline-block;
+            margin-left:10px;
+            background:#555;
+            padding:12px 20px;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .home:hover{
+            background:#333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Employee List</h2>
+
+    <a class="add" th:href="@{/add}">Add Employee</a>
+
+    <a class="home" th:href="@{/}">Home</a>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="emp : ${employees}">
+
+            <td th:text="${emp.id}"></td>
+
+            <td th:text="${emp.name}"></td>
+
+            <td th:text="${emp.department}"></td>
+
+            <td th:text="${emp.salary}"></td>
+
+            <td th:text="${emp.email}"></td>
+
+            <td>
+
+                <a class="edit"
+                   th:href="@{/edit/{id}(id=${emp.id})}">
+                    Edit
+                </a>
+
+                <a class="delete"
+                   th:href="@{/delete/{id}(id=${emp.id})}">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>
